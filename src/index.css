@@ -274,3 +274,21 @@ body {
   line-height: 1.7;
   white-space: pre-wrap;
 }
+
+/* ---------- 폼 ---------- */
+.field-hint {
+  margin: -8px 0 16px;
+  color: #888;
+  font-size: 13px;
+  text-align: right;
+}
+
+.form-actions {
+  margin-top: 8px;
+}
+
+.preview-title {
+  margin: 24px 0 10px;
+  font-size: 15px;
+  color: #555;
+}

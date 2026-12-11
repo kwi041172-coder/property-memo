@@ -1,11 +1,14 @@
 import { Link, useParams } from 'react-router'
 import useItemDetail from '../hooks/useItemDetail.js'
+import useFlashMessage from '../hooks/useFlashMessage.js'
+import Alert from '../components/Alert.jsx'
 import DataState from '../components/DataState.jsx'
 import ItemDetail from '../components/ItemDetail.jsx'
 
 function ItemDetailPage() {
   const { id } = useParams()
   const { item, loading, error, refetch } = useItemDetail(id)
+  const flashMessage = useFlashMessage()
 
   return (
     <div>
@@ -22,6 +25,8 @@ function ItemDetailPage() {
           )}
         </div>
       </div>
+
+      <Alert type="success" message={flashMessage} />
 
       <DataState
         loading={loading}
