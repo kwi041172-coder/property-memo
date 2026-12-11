@@ -237,3 +237,20 @@ body {
   color: #888;
   font-size: 13px;
 }
+
+/* ---------- 페이지 상단 ---------- */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.page-header h2 {
+  margin: 0;
+}
+
+.btn-link {
+  display: inline-block;
+  text-decoration: none;
+}

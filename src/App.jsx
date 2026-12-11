@@ -7,7 +7,6 @@ import ItemDetailPage from './pages/ItemDetailPage.jsx'
 import ItemEditPage from './pages/ItemEditPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import ComponentPreviewPage from './pages/ComponentPreviewPage.jsx'
-import DbTestPage from './pages/DbTestPage.jsx'
 
 function App() {
   return (
@@ -19,7 +18,6 @@ function App() {
         <Route path="/items/:id" element={<ItemDetailPage />} />
         <Route path="/items/:id/edit" element={<ItemEditPage />} />
         <Route path="/preview" element={<ComponentPreviewPage />} />
-        <Route path="/db-test" element={<DbTestPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
