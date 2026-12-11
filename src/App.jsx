@@ -1,9 +1,24 @@
+import { Routes, Route } from 'react-router'
+import Layout from './components/Layout.jsx'
+import HomePage from './pages/HomePage.jsx'
+import ItemListPage from './pages/ItemListPage.jsx'
+import ItemNewPage from './pages/ItemNewPage.jsx'
+import ItemDetailPage from './pages/ItemDetailPage.jsx'
+import ItemEditPage from './pages/ItemEditPage.jsx'
+import NotFoundPage from './pages/NotFoundPage.jsx'
+
 function App() {
   return (
-    <div>
-      <h1>매물 메모</h1>
-      <p>1단계: React 프로젝트가 정상 동작합니다.</p>
-    </div>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/items" element={<ItemListPage />} />
+        <Route path="/items/new" element={<ItemNewPage />} />
+        <Route path="/items/:id" element={<ItemDetailPage />} />
+        <Route path="/items/:id/edit" element={<ItemEditPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   )
 }
 
