@@ -1,13 +1,43 @@
 import { Link, useParams } from 'react-router'
+import useItemDetail from '../hooks/useItemDetail.js'
+import DataState from '../components/DataState.jsx'
+import ItemDetail from '../components/ItemDetail.jsx'
 
 function ItemDetailPage() {
   const { id } = useParams()
+  const { item, loading, error, refetch } = useItemDetail(id)
 
   return (
     <div>
-      <h2>매물 상세</h2>
-      <p>주소에서 읽은 id 값: {id}</p>
-      <Link to={`/items/${id}/edit`}>수정하러 가기</Link>
+      <div className="page-header">
+        <h2>매물 상세</h2>
+        <div className="button-row">
+          <Link to="/items" className="btn btn-secondary btn-link">
+            목록으로
+          </Link>
+          {item && (
+            <Link to={`/items/${id}/edit`} className="btn btn-primary btn-link">
+              수정
+            </Link>
+          )}
+        </div>
+      </div>
+
+      <DataState
+        loading={loading}
+        error={error}
+        isEmpty={!item}
+        onRetry={refetch}
+        loadingMessage="매물 메모를 불러오는 중입니다..."
+        emptyMessage="해당 매물 메모를 찾을 수 없습니다. 삭제되었거나 잘못된 주소일 수 있습니다."
+        emptyAction={
+          <Link to="/items" className="btn btn-secondary btn-link">
+            목록으로 돌아가기
+          </Link>
+        }
+      >
+        <ItemDetail item={item} />
+      </DataState>
     </div>
   )
 }

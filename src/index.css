@@ -254,3 +254,23 @@ body {
   display: inline-block;
   text-decoration: none;
 }
+
+/* ---------- 상세 화면 ---------- */
+.detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.detail-title {
+  margin: 0;
+  font-size: 20px;
+}
+
+.detail-content {
+  margin: 0 0 16px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
