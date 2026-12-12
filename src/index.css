@@ -311,3 +311,26 @@ body {
   margin: 0 0 12px;
   color: #991b1b;
 }
+
+/* ---------- 필터 ---------- */
+.filter-box {
+  margin-bottom: 8px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.filter-box .button-row {
+  margin-bottom: 16px;
+}
+
+.filter-box .field {
+  margin-bottom: 0;
+}
+
+.result-summary {
+  margin: 12px 0;
+  color: #666;
+  font-size: 14px;
+}
