@@ -19,6 +19,7 @@ function ItemForm({
   submitError = '',
   submitLabel = '저장',
   cancelTo = '/items',
+  createdAt,
 }) {
   const [values, setValues] = useState(initialValues)
   const [showErrors, setShowErrors] = useState(false)
@@ -49,7 +50,7 @@ function ItemForm({
     title: values.title.trim() || '(매물명을 입력하세요)',
     content: values.content || '(메모 내용을 입력하세요)',
     status: values.status,
-    created_at: new Date().toISOString(),
+    created_at: createdAt ?? new Date().toISOString(),
   }
 
   return (

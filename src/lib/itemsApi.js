@@ -13,3 +13,22 @@ export async function createItem({ title, content, status }) {
 
   return data
 }
+
+export async function updateItem(id, { title, content, status }) {
+  const { data, error } = await supabase
+    .from('items')
+    .update({ title, content, status })
+    .eq('id', id)
+    .select()
+    .maybeSingle()
+
+  if (error) {
+    throw error
+  }
+
+  if (!data) {
+    throw new Error('수정할 데이터를 찾지 못했습니다. (삭제되었거나 권한이 없음)')
+  }
+
+  return data
+}
