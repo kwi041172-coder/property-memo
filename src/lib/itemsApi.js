@@ -32,3 +32,19 @@ export async function updateItem(id, { title, content, status }) {
 
   return data
 }
+
+export async function deleteItem(id) {
+  const { data, error } = await supabase
+    .from('items')
+    .delete()
+    .eq('id', id)
+    .select()
+
+  if (error) {
+    throw error
+  }
+
+  if (!data || data.length === 0) {
+    throw new Error('삭제할 데이터를 찾지 못했습니다. (이미 삭제되었거나 권한이 없음)')
+  }
+}

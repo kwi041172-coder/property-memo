@@ -1,14 +1,36 @@
-import { Link, useParams } from 'react-router'
+import { useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router'
 import useItemDetail from '../hooks/useItemDetail.js'
 import useFlashMessage from '../hooks/useFlashMessage.js'
 import Alert from '../components/Alert.jsx'
+import ConfirmDelete from '../components/ConfirmDelete.jsx'
 import DataState from '../components/DataState.jsx'
 import ItemDetail from '../components/ItemDetail.jsx'
+import { deleteItem } from '../lib/itemsApi.js'
 
 function ItemDetailPage() {
   const { id } = useParams()
+  const navigate = useNavigate()
   const { item, loading, error, refetch } = useItemDetail(id)
   const flashMessage = useFlashMessage()
+  const [deleting, setDeleting] = useState(false)
+  const [deleteError, setDeleteError] = useState('')
+
+  async function handleDelete() {
+    setDeleting(true)
+    setDeleteError('')
+
+    try {
+      await deleteItem(id)
+      navigate('/items', {
+        state: { flashMessage: '매물 메모가 삭제되었습니다.' },
+      })
+    } catch (caughtError) {
+      console.error(caughtError)
+      setDeleteError('삭제에 실패했습니다. 잠시 후 다시 시도하세요.')
+      setDeleting(false)
+    }
+  }
 
   return (
     <div>
@@ -42,6 +64,11 @@ function ItemDetailPage() {
         }
       >
         <ItemDetail item={item} />
+
+        <div className="danger-zone">
+          {deleteError && <Alert type="error" message={deleteError} />}
+          <ConfirmDelete deleting={deleting} onConfirm={handleDelete} />
+        </div>
       </DataState>
     </div>
   )

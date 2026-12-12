@@ -1,10 +1,13 @@
 import { Link } from 'react-router'
 import useItems from '../hooks/useItems.js'
+import useFlashMessage from '../hooks/useFlashMessage.js'
+import Alert from '../components/Alert.jsx'
 import DataState from '../components/DataState.jsx'
 import ItemList from '../components/ItemList.jsx'
 
 function ItemListPage() {
   const { items, loading, error, refetch } = useItems()
+  const flashMessage = useFlashMessage()
 
   return (
     <div>
@@ -17,6 +20,8 @@ function ItemListPage() {
           새 메모 등록
         </Link>
       </div>
+
+      <Alert type="success" message={flashMessage} />
 
       <DataState
         loading={loading}
