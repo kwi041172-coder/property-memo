@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import useItems from '../hooks/useItems.js'
 import useFlashMessage from '../hooks/useFlashMessage.js'
@@ -16,22 +16,27 @@ function ItemListPage() {
   const [status, setStatus] = useState(FILTER_ALL)
   const [keyword, setKeyword] = useState('')
 
-  const normalizedKeyword = keyword.trim().toLowerCase()
+  const filteredItems = useMemo(() => {
+    const normalizedKeyword = keyword.trim().toLowerCase()
 
-  const filteredItems = items.filter((item) => {
-    const matchesStatus = status === FILTER_ALL || item.status === status
-    const matchesKeyword =
-      normalizedKeyword === '' ||
-      item.title.toLowerCase().includes(normalizedKeyword) ||
-      item.content.toLowerCase().includes(normalizedKeyword)
+    return items.filter((item) => {
+      const matchesStatus = status === FILTER_ALL || item.status === status
+      const matchesKeyword =
+        normalizedKeyword === '' ||
+        item.title.toLowerCase().includes(normalizedKeyword) ||
+        item.content.toLowerCase().includes(normalizedKeyword)
 
-    return matchesStatus && matchesKeyword
-  })
+      return matchesStatus && matchesKeyword
+    })
+  }, [items, status, keyword])
 
-  const counts = { [FILTER_ALL]: items.length }
-  STATUS_OPTIONS.forEach((option) => {
-    counts[option] = items.filter((item) => item.status === option).length
-  })
+  const counts = useMemo(() => {
+    const result = { [FILTER_ALL]: items.length }
+    STATUS_OPTIONS.forEach((option) => {
+      result[option] = items.filter((item) => item.status === option).length
+    })
+    return result
+  }, [items])
 
   function handleResetFilter() {
     setStatus(FILTER_ALL)

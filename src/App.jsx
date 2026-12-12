@@ -6,7 +6,6 @@ import ItemNewPage from './pages/ItemNewPage.jsx'
 import ItemDetailPage from './pages/ItemDetailPage.jsx'
 import ItemEditPage from './pages/ItemEditPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
-import ComponentPreviewPage from './pages/ComponentPreviewPage.jsx'
 
 function App() {
   return (
@@ -17,7 +16,6 @@ function App() {
         <Route path="/items/new" element={<ItemNewPage />} />
         <Route path="/items/:id" element={<ItemDetailPage />} />
         <Route path="/items/:id/edit" element={<ItemEditPage />} />
-        <Route path="/preview" element={<ComponentPreviewPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
